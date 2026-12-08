@@ -1,95 +1,126 @@
 <p align="center">
-  <img src="assets/jarvis-purple-presence.png" alt="JARVIS purple cognitive presence" width="430">
+  <img src="assets/jarvis-purple-presence.png" alt="JARVIS" width="360">
 </p>
 
 <h1 align="center">JARVIS Agent OS</h1>
 
 <p align="center">
-  Personal AI operations system built by Theo Padilha.
+  Um agente pessoal que roda no seu Mac: passa o seu dia, cuida da agenda e recebe comandos por voz.<br>
+  Funciona com a IA que você quiser, inclusive modelos gratuitos.
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/status-active-7c3aed" alt="Status: active">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/licença-MIT-7c3aed" alt="Licença: MIT"></a>
   <img src="https://img.shields.io/badge/runtime-Python-6d28d9" alt="Runtime: Python">
-  <img src="https://img.shields.io/badge/platform-macOS-4c1d95" alt="Platform: macOS">
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-proprietary-2e1065" alt="License: proprietary"></a>
+  <img src="https://img.shields.io/badge/plataforma-macOS-4c1d95" alt="Plataforma: macOS">
+  <img src="https://img.shields.io/badge/local--first-sim-2e1065" alt="Local-first">
 </p>
 
-> [!IMPORTANT]
-> Personal, local-first project. External actions, production changes, credentials, and destructive operations require explicit human approval.
+<p align="center">
+  <img src="assets/jarvis-demo.gif" alt="Jarvis abrindo o modo web e lendo a agenda da semana" width="340">
+</p>
 
-<!-- JARVIS_FOUNDATION_START -->
-## Overview
+## O que ele faz
 
-JARVIS transforms natural-language requests into project context, safe plans, bounded actions, persistent runs, evidence, and memory updates.
+- **Cuida da agenda por voz.** Você diz "Jarvis, marca na agenda…" e ele cria o compromisso. Depois lê em voz alta o que vem pela frente e avisa o que está atrasado. A agenda fica no seu Supabase.
+- **Passa o seu dia.** No terminal, `./jarvis daily` mostra o trabalho ativo, a tarefa principal, as decisões recentes e o próximo passo seguro.
+- **Recebe comandos por voz.** Você fala, ele responde em voz alta e abre o modo web, a agenda ou um projeto.
+- **Mexe em outras telas.** No vídeo, ele abre o próprio repositório no GitHub num monitor externo. Isso passa por um worker que só executa ações de uma lista permitida.
+- **Guarda contexto.** Ele mantém memória de projetos, decisões e tarefas em arquivos que você consegue ler e versionar.
 
-It combines:
+## Use a IA que você quiser
 
-- A local command-line cockpit
-- A web workspace with conversation, tasks, runs, files, memory, and voice
-- A serverless API gateway
-- An allowlisted Mac worker
-- Optional OpenRouter, ElevenLabs, Supabase, n8n, and Gmail integrations
+O Jarvis não fica preso a um modelo.
 
-Missing integrations fall back honestly to local, text, preview, or refusal modes. No credential belongs in the repository.
-<!-- JARVIS_FOUNDATION_END -->
+| Opção | Como funciona |
+| --- | --- |
+| **Gratuito (padrão)** | Usa um conjunto de modelos gratuitos do [OpenRouter](https://openrouter.ai/models). Só precisa de uma `OPENROUTER_API_KEY`, e a conta é grátis. |
+| **Claude, GPT, Gemini e outros** | Defina `OPENROUTER_MODEL` (ou `OPENROUTER_MODEL_POOL`, separado por vírgula) com o modelo que preferir. Os gratuitos continuam de reserva se o seu modelo falhar. |
+| **Claude Code** | Se o `claude` estiver instalado, tarefas de código vão para ele. |
+| **Local, sem internet** | Com o [Ollama](https://ollama.com) rodando, ele usa o modelo local. |
+| **Chave direta** | Também detecta `ANTHROPIC_API_KEY`, `OPENAI_API_KEY` e `GROQ_API_KEY`. |
 
-## Core workflow
+Sem nenhuma IA configurada, ele avisa e segue em modo texto/local, sem fingir que fez algo.
 
-```text
-Request -> context -> safety check -> plan or action -> evidence -> memory
-```
+## Segurança
 
-The worker never accepts arbitrary shell commands. Risky actions stop for confirmation, and queued work is never reported as completed.
+- **Roda na sua máquina.** As chaves ficam em `~/Library/Application Support/JARVIS/secrets.env`, fora do repositório, e só as chaves de uma lista permitida são lidas.
+- **Nada de comando livre.** O worker do Mac nunca aceita um comando de terminal arbitrário. Ele só executa ações de uma lista permitida.
+- **Ação de risco pede confirmação.** Mudança em produção, credencial e operação destrutiva param e esperam você aprovar.
+- **Nada de "feito" falso.** Tarefa na fila nunca aparece como concluída. Cada execução guarda a evidência do que aconteceu.
+- **Integrações são opcionais.** OpenRouter, ElevenLabs, Supabase, n8n e Gmail só entram se você configurar. Sem elas, ele cai para o modo local.
 
-## Quick start
+## Início rápido
 
 ```bash
 git clone https://github.com/theopadilha2009-hash/jarvis-agent-os.git
 cd jarvis-agent-os
+git switch -c meu-jarvis      # o Jarvis não opera direto na main
 chmod +x ./jarvis
-./jarvis first-run-check
-./jarvis daily
+./jarvis first-run-check      # confere o ambiente, só lê
+./jarvis daily                # o resumo do seu dia
 ```
 
-Local web preview:
+Para ligar a IA, crie `~/Library/Application Support/JARVIS/secrets.env`:
 
 ```bash
-python3 api/index.py --port 8790
+OPENROUTER_API_KEY=sua-chave
+# opcional: troque pelo modelo que quiser (lista em openrouter.ai/models)
+# OPENROUTER_MODEL=provedor/modelo
 ```
 
-## Main commands
+Modo web local:
 
-| Command | Purpose |
+```bash
+python3 api/index.py --port 8790 --open
+```
+
+## Comandos principais
+
+| Comando | Para que serve |
 | --- | --- |
-| `./jarvis daily` | Start-of-day cockpit |
-| `./jarvis go "request"` | Route a request and prepare the next safe action |
-| `./jarvis do "request"` | Run the bounded local worker |
-| `./jarvis next` | Show the single next safe command |
-| `./jarvis health` | Diagnose the JARVIS environment |
-| `./jarvis capabilities` | Show available and blocked capabilities |
-| `./jarvis gates` | Run safety, smoke, and doctrine checks |
+| `./jarvis daily` | Resumo do dia |
+| `./jarvis go "pedido"` | Entende o pedido e prepara a próxima ação segura |
+| `./jarvis do "pedido"` | Executa pelo worker local, dentro dos limites |
+| `./jarvis next` | Mostra o próximo comando seguro |
+| `./jarvis health` | Diagnóstico do ambiente |
+| `./jarvis capabilities` | O que está disponível e o que está bloqueado |
+| `./jarvis gates` | Checagens de segurança e smoke tests |
 
-See [AGENTS.md](AGENTS.md) for the complete operational contract.
+O contrato completo de operação está em [AGENTS.md](AGENTS.md).
 
-## Structure
+## Como funciona
 
-- `01_SISTEMA/`: rules, commands, registries, and decision logic
-- `03_MEMORIA/`: confirmed operational memory
-- `04_PROJETOS/`: project status and next actions
-- `05_EXECUCAO/`: missions, runs, sessions, and gates
-- `11_SCRIPTS/`: Python runtime
-- `api/`: HTTP gateway
-- `web/`: web cockpit
-- `supabase/`: persistence migrations
+```text
+Pedido -> contexto -> checagem de segurança -> plano ou ação -> evidência -> memória
+```
 
-## Support
+Peças:
+
+- Cockpit de linha de comando (`./jarvis`)
+- Workspace web com conversa, tarefas, execuções, arquivos, memória e voz (`web/`)
+- Gateway HTTP (`api/`)
+- Worker do Mac com ações permitidas
+- Persistência opcional no Supabase (`supabase/`)
+
+## Estrutura
+
+- `01_SISTEMA/`: regras, comandos, registros e lógica de decisão
+- `03_MEMORIA/`: memória operacional confirmada
+- `04_PROJETOS/`: status e próximos passos de cada projeto
+- `05_EXECUCAO/`: missões, execuções, sessões e gates
+- `11_SCRIPTS/`: runtime em Python
+- `api/`: gateway HTTP
+- `web/`: cockpit web
+- `supabase/`: migrations de persistência
+
+## Apoie
 
 - [GitHub Sponsors](https://github.com/sponsors/theopadilha2009-hash)
 - [Patreon](https://www.patreon.com/c/TheoPadilha)
 
-## Author and license
+## Autor e licença
 
-Created by [Theo Lorentz Padilha](https://github.com/theopadilha2009-hash).
+Criado por [Theo Lorentz Padilha](https://github.com/theopadilha2009-hash).
 
-Copyright 2026 Theo Lorentz Padilha. All rights reserved. See [LICENSE](LICENSE).
+Licença [MIT](LICENSE): use, modifique e distribua à vontade, mantendo o aviso de copyright. Referências de terceiros em [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
