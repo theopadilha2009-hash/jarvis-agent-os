@@ -8,7 +8,7 @@ ROOT = Path.cwd()
 
 niche = " ".join(sys.argv[1:]).strip()
 if not niche:
-    print('uso: ./jarvis-launch "nicho"')
+    print('uso: ./bin/jarvis-launch "nicho"')
     raise SystemExit(2)
 
 def sh(cmd, check=True):
@@ -42,13 +42,13 @@ print("nicho:", niche)
 print("cliente:", client)
 print("ideia:", idea)
 
-sh(["./jarvis-opportunity", niche])
-sh(["./jarvis-full", client, idea])
-sh(["./jarvis-proposal-pro"])
-sh(["./jarvis-latest"])
-sh(["./jarvis-copy-msg"], check=False)
-sh(["./jarvis-open-latest"], check=False)
-sh(["./jarvis-report"])
+sh(["./bin/jarvis-opportunity", niche])
+sh(["./bin/jarvis-full", client, idea])
+sh(["./bin/jarvis-proposal-pro"])
+sh(["./bin/jarvis-latest"])
+sh(["./bin/jarvis-copy-msg"], check=False)
+sh(["./bin/jarvis-open-latest"], check=False)
+sh(["./bin/jarvis-report"])
 
 items = {
     "product_pack": latest_dir("05_EXECUCAO/43_PRODUCT_PACKS"),
@@ -84,7 +84,7 @@ lines.append("")
 lines.append("## Reusar")
 lines.append("")
 lines.append("```bash")
-lines.append(f'./jarvis-launch "{niche}"')
+lines.append(f'./bin/jarvis-launch "{niche}"')
 lines.append("```")
 
 report.write_text("\n".join(lines), encoding="utf-8")

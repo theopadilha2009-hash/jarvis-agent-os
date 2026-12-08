@@ -105,6 +105,7 @@ Peças:
 
 ## Estrutura
 
+- `bin/`: atalhos (`./bin/jarvis-doctor`, `./bin/jarvis-theo`…); o comando principal continua `./jarvis`
 - `01_SISTEMA/`: regras, comandos, registros e lógica de decisão
 - `03_MEMORIA/`: memória operacional confirmada
 - `04_PROJETOS/`: status e próximos passos de cada projeto

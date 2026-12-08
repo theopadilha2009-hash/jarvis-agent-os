@@ -3347,14 +3347,14 @@ _HELP_TOP = """JARVIS — interface principal (use `./jarvis help --all` para ve
 Produção: nada alterado por este help.
 """
 
-# Atalhos da raiz (./jarvis-doctor, ./jarvis-save...). Existem há meses e não
+# Atalhos em bin/ (./bin/jarvis-doctor, ./bin/jarvis-save...). Existem há meses e não
 # apareciam em help nem no catálogo: quem não leu o código nunca descobria.
 # Lidos do disco para o help não envelhecer quando um atalho nasce.
-ATALHOS_DIR = Path(__file__).resolve().parents[1]
+ATALHOS_DIR = Path(__file__).resolve().parents[1] / "bin"
 
 
 def _atalhos_da_raiz():
-    """(nome, script de destino) dos atalhos executáveis da raiz."""
+    """(nome, script de destino) dos atalhos executáveis de bin/."""
     alvos = {}
     try:
         candidatos = sorted(ATALHOS_DIR.glob("jarvis*"))
@@ -3377,12 +3377,12 @@ def _atalhos_da_raiz():
         # Só linhas que executam outro atalho contam; texto de uso e comentário
         # citam nomes demais e viravam encadeamento falso.
         encadeados = [
-            item for item in re.findall(r"(?m)^\s*[^#\n]*\./(jarvis-[a-z-]+)", texto)
+            item for item in re.findall(r"(?m)^\s*[^#\n]*\./bin/(jarvis-[a-z-]+)", texto)
             if item != nome
         ]
         # Vazio quando o atalho só encadeia outros: melhor não prometer destino
         # do que imprimir um "shell" que não informa nada.
-        alvos[nome] = f"./{encadeados[0]}" if len(encadeados) == 1 else ""
+        alvos[nome] = f"./bin/{encadeados[0]}" if len(encadeados) == 1 else ""
     return alvos
 
 
@@ -3390,11 +3390,11 @@ def _help_atalhos():
     alvos = _atalhos_da_raiz()
     if not alvos:
         return
-    print("## Atalhos da raiz (não passam pelo ./jarvis)")
+    print("## Atalhos em bin/ (não passam pelo ./jarvis)")
     largura = max(len(nome) for nome in alvos)
     for nome in sorted(alvos):
         destino = alvos[nome]
-        print(f"  ./{nome.ljust(largura)}  -> {destino}" if destino else f"  ./{nome}")
+        print(f"  ./bin/{nome.ljust(largura)}  -> {destino}" if destino else f"  ./bin/{nome}")
     print("")
 
 

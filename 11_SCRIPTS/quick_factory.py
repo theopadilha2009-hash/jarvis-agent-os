@@ -54,7 +54,7 @@ def pack(mode, goal):
 
 def main():
     if len(sys.argv) < 3:
-        print('uso: ./jarvis-fast n8n "ideia"')
+        print('uso: ./bin/jarvis-fast n8n "ideia"')
         print("modos: n8n app sales workflow content daily")
         return 2
     mode = sys.argv[1].strip().lower()

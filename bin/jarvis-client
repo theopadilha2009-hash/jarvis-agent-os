@@ -1,13 +1,13 @@
 #!/usr/bin/env bash
 set -e
-cd "$(dirname "$0")"
+cd "$(dirname "$0")/.."
 
 client="$1"
 shift || true
 idea="$*"
 
 if [ -z "$client" ] || [ -z "$idea" ]; then
-  echo 'uso: ./jarvis-client "Cliente" "ideia/serviço"'
+  echo 'uso: ./bin/jarvis-client "Cliente" "ideia/serviço"'
   exit 2
 fi
 

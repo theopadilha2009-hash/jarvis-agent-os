@@ -7,7 +7,7 @@ ROOT = Path.cwd()
 
 niche = " ".join(sys.argv[1:]).strip()
 if not niche:
-    print('uso: ./jarvis-opportunity "nicho"')
+    print('uso: ./bin/jarvis-opportunity "nicho"')
     raise SystemExit(2)
 
 OUT = ROOT / "05_EXECUCAO/58_OPPORTUNITY"
@@ -52,7 +52,7 @@ lines.append("")
 lines.append("## Comando para gerar pacote completo")
 lines.append("")
 lines.append("```bash")
-lines.append(f'./jarvis-full "{client}" "{idea}"')
+lines.append(f'./bin/jarvis-full "{client}" "{idea}"')
 lines.append("```")
 lines.append("")
 lines.append("## Próximos passos")
@@ -72,4 +72,4 @@ print("IDEIA:")
 print(idea)
 print("")
 print("COMANDO:")
-print(f'./jarvis-full "{client}" "{idea}"')
+print(f'./bin/jarvis-full "{client}" "{idea}"')

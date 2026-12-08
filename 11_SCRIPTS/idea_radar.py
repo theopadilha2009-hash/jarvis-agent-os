@@ -7,7 +7,7 @@ ROOT = Path.cwd()
 
 niche = " ".join(sys.argv[1:]).strip()
 if not niche:
-    print('uso: ./jarvis-ideas "nicho"')
+    print('uso: ./bin/jarvis-ideas "nicho"')
     raise SystemExit(2)
 
 OUT = ROOT / "05_EXECUCAO/55_IDEA_RADAR"
@@ -109,7 +109,7 @@ for idx, idea in enumerate(ideas, 1):
     lines.append("")
     lines.append("Comando:")
     lines.append("```bash")
-    lines.append(f'./jarvis-full "Cliente Teste" "{full_idea}"')
+    lines.append(f'./bin/jarvis-full "Cliente Teste" "{full_idea}"')
     lines.append("```")
     lines.append("")
 
@@ -123,7 +123,7 @@ lines.append("")
 lines.append("## Comando recomendado")
 lines.append("")
 lines.append("```bash")
-lines.append(f'./jarvis-full "Cliente Teste" "{best_idea}"')
+lines.append(f'./bin/jarvis-full "Cliente Teste" "{best_idea}"')
 lines.append("```")
 
 file.write_text("\n".join(lines), encoding="utf-8")
@@ -135,4 +135,4 @@ print("MELHOR IDEIA:")
 print(best["name"])
 print("")
 print("COMANDO:")
-print(f'./jarvis-full "Cliente Teste" "{best_idea}"')
+print(f'./bin/jarvis-full "Cliente Teste" "{best_idea}"')

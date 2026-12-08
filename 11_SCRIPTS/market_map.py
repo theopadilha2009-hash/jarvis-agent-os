@@ -7,7 +7,7 @@ ROOT = Path.cwd()
 
 niche = " ".join(sys.argv[1:]).strip()
 if not niche:
-    print('uso: ./jarvis-market "nicho"')
+    print('uso: ./bin/jarvis-market "nicho"')
     raise SystemExit(2)
 
 OUT = ROOT / "05_EXECUCAO/57_MARKET_MAP"
@@ -71,7 +71,7 @@ lines.append("")
 lines.append("## Comando para gerar pacote")
 lines.append("")
 lines.append("```bash")
-lines.append(f'./jarvis-full "{client_name}" "{solution}"')
+lines.append(f'./bin/jarvis-full "{client_name}" "{solution}"')
 lines.append("```")
 lines.append("")
 lines.append("## Ranking de ideias")
@@ -93,4 +93,4 @@ print("MELHOR CAMINHO:")
 print(solution)
 print("")
 print("COMANDO:")
-print(f'./jarvis-full "{client_name}" "{solution}"')
+print(f'./bin/jarvis-full "{client_name}" "{solution}"')
