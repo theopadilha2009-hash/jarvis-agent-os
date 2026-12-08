@@ -17,13 +17,14 @@
 </p>
 
 <p align="center">
-  <img src="assets/jarvis-demo.gif" alt="Jarvis abrindo o modo web e mostrando a agenda da semana" width="340">
+  <img src="assets/jarvis-demo.gif" alt="Jarvis abrindo o modo web e lendo a agenda da semana" width="340">
 </p>
 
 ## O que ele faz
 
-- **Passa o seu dia.** De manhã, `./jarvis daily` mostra os compromissos da semana, as pendências e o que precisa de atenção.
-- **Recebe comandos por voz.** Você fala e ele responde em voz alta, abre o modo web, a agenda ou um projeto.
+- **Cuida da agenda por voz.** Você diz "Jarvis, marca na agenda…" e ele cria o compromisso. Depois lê em voz alta o que vem pela frente e avisa o que está atrasado. A agenda fica no seu Supabase.
+- **Passa o seu dia.** No terminal, `./jarvis daily` mostra o trabalho ativo, a tarefa principal, as decisões recentes e o próximo passo seguro.
+- **Recebe comandos por voz.** Você fala, ele responde em voz alta e abre o modo web, a agenda ou um projeto.
 - **Mexe em outras telas.** No vídeo, ele abre o próprio repositório no GitHub num monitor externo. Isso passa por um worker que só executa ações de uma lista permitida.
 - **Guarda contexto.** Ele mantém memória de projetos, decisões e tarefas em arquivos que você consegue ler e versionar.
 
