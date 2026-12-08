@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
 set -e
-cd "$(dirname "$0")"
+cd "$(dirname "$0")/.."
 
 idea="$*"
 if [ -z "$idea" ]; then
-  echo "uso: ./jarvis-sell ideia do produto"
+  echo "uso: ./bin/jarvis-sell ideia do produto"
   exit 2
 fi
 

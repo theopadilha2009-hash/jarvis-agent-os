@@ -1,13 +1,13 @@
 #!/usr/bin/env bash
 set -e
-cd "$(dirname "$0")"
+cd "$(dirname "$0")/.."
 
 client="$1"
 shift || true
 idea="$*"
 
 if [ -z "$client" ] || [ -z "$idea" ]; then
-  echo 'uso: ./jarvis-client-produce "Cliente" "ideia/serviço"'
+  echo 'uso: ./bin/jarvis-client-produce "Cliente" "ideia/serviço"'
   exit 2
 fi
 
@@ -16,10 +16,10 @@ echo "cliente: $client"
 echo "ideia: $idea"
 echo
 
-./jarvis-produce "$idea"
-./jarvis-sell "$idea"
-./jarvis-client "$client" "$idea"
-./jarvis-index
+./bin/jarvis-produce "$idea"
+./bin/jarvis-sell "$idea"
+./bin/jarvis-client "$client" "$idea"
+./bin/jarvis-index
 
 echo
 echo "CLIENT_PRODUCE_OK"

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 set -e
-cd "$(dirname "$0")"
+cd "$(dirname "$0")/.."
 
 OUT="05_EXECUCAO/51_LATEST"
 mkdir -p "$OUT"

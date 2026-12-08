@@ -24,7 +24,7 @@ def node(name, type_name, pos, parameters=None, type_version=1):
 def main():
     goal = " ".join(sys.argv[1:]).strip()
     if not goal:
-        print("uso: ./jarvis-n8n ideia")
+        print("uso: ./bin/jarvis-n8n ideia")
         return 2
 
     folder = OUT / (datetime.now().strftime("%Y-%m-%d_%H-%M-%S") + "_" + slug(goal))

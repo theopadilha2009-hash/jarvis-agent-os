@@ -1,0 +1,40 @@
+#!/usr/bin/env bash
+cat <<'TXT'
+JARVIS COMMANDS
+
+GERAR TUDO:
+./bin/jarvis-full "Cliente" "ideia/serviço"
+./bin/jarvis-ideas "nicho"
+./bin/jarvis-client-hunt "ideia/solução"
+./bin/jarvis-market "nicho"
+./bin/jarvis-opportunity "nicho"
+./bin/jarvis-launch "nicho"
+
+OPERAÇÃO:
+./bin/jarvis-doctor
+./bin/jarvis-open-latest
+./bin/jarvis-copy-msg
+./bin/jarvis-report
+./bin/jarvis-save "mensagem do commit"
+./bin/jarvis-clean-pattern "texto-do-teste"
+
+USAR ÚLTIMO:
+./bin/jarvis-latest
+./bin/jarvis-use-latest
+./bin/jarvis-export-latest
+./bin/jarvis-proposal-pro
+
+GERAR PARTES:
+./bin/jarvis-produce "ideia"
+./bin/jarvis-client-produce "Cliente" "ideia"
+./bin/jarvis-client "Cliente" "ideia"
+./bin/jarvis-sell "ideia"
+./bin/jarvis-demo "ideia"
+./bin/jarvis-landing-pro "Cliente" "ideia" "nicho"
+./bin/jarvis-n8n "ideia"
+./bin/jarvis-lead "nome" "telefone" "dor/interesse"
+
+ABRIR PAINEL:
+./bin/jarvis-index
+./bin/jarvis-studio
+TXT

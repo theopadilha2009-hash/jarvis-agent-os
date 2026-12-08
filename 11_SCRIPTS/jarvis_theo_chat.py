@@ -222,7 +222,7 @@ def print_setup() -> int:
     print("1. Copie o repo (git clone) para o outro Mac.")
     print(f"   origem deste: {repo}")
     print("2. Ligar o comando no PATH:")
-    print(f'   ln -sfn "{repo}/jarvis-theo" "$HOME/.local/bin/jarvis-theo"')
+    print(f'   ln -sfn "{repo}/bin/jarvis-theo" "$HOME/.local/bin/jarvis-theo"')
     print("   e tenha ~/.local/bin no PATH (zshrc).")
     print("3. Cofre (não vai no git, não manda no WhatsApp):")
     print(f"   mkdir -p \"{dest.parent}\"")

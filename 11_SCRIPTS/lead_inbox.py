@@ -10,7 +10,7 @@ CSV = OUT / "leads.csv"
 
 args = sys.argv[1:]
 if len(args) < 3:
-    print('uso: ./jarvis-lead "nome" "telefone" "dor/interesse"')
+    print('uso: ./bin/jarvis-lead "nome" "telefone" "dor/interesse"')
     raise SystemExit(2)
 
 nome, telefone, dor = args[0], args[1], " ".join(args[2:])

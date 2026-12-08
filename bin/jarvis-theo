@@ -7,7 +7,7 @@ while [ -L "$SOURCE" ]; do
   SOURCE="$(readlink "$SOURCE")"
   [[ $SOURCE != /* ]] && SOURCE="$DIR/$SOURCE"
 done
-ROOT="$(cd -P "$(dirname "$SOURCE")" && pwd)"
+ROOT="$(cd -P "$(dirname "$SOURCE")/.." && pwd)"
 export JARVIS_HOME="$ROOT"
 export JARVIS_USER_CWD="${JARVIS_USER_CWD:-$PWD}"
 exec python3 "$ROOT/11_SCRIPTS/jarvis_theo_chat.py" "$@"

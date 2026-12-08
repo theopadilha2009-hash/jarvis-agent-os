@@ -16,7 +16,7 @@ def slug(s):
 def main():
     idea = " ".join(sys.argv[1:]).strip()
     if not idea:
-        print('uso: ./jarvis-demo "ideia"')
+        print('uso: ./bin/jarvis-demo "ideia"')
         return 2
 
     folder = OUT / f"{datetime.now().strftime('%Y-%m-%d_%H-%M-%S')}_{slug(idea)}"

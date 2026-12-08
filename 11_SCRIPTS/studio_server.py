@@ -213,7 +213,7 @@ class Handler(BaseHTTPRequestHandler):
                 idea = "Landing page premium com WhatsApp rastreável"
             if not niche:
                 niche = "negócios locais"
-            code, out = run_cmd(["./jarvis-landing-pro", client, idea, niche])
+            code, out = run_cmd(["./bin/jarvis-landing-pro", client, idea, niche])
             self.send_json({"ok": code == 0, "output": out})
             return
 
@@ -226,7 +226,7 @@ class Handler(BaseHTTPRequestHandler):
             if not niche:
                 self.send_json({"ok": False, "output": "Preenche o nicho primeiro."})
                 return
-            code, out = run_cmd(["./jarvis-opportunity", niche])
+            code, out = run_cmd(["./bin/jarvis-opportunity", niche])
             self.send_json({"ok": code == 0, "output": out})
             return
 
@@ -234,7 +234,7 @@ class Handler(BaseHTTPRequestHandler):
             if not niche:
                 self.send_json({"ok": False, "output": "Preenche o nicho primeiro."})
                 return
-            code, out = run_cmd(["./jarvis-launch", niche])
+            code, out = run_cmd(["./bin/jarvis-launch", niche])
             self.send_json({"ok": code == 0, "output": out})
             return
 
@@ -247,7 +247,7 @@ class Handler(BaseHTTPRequestHandler):
                 else:
                     self.send_json({"ok": False, "output": "Preenche a ideia ou o nicho primeiro."})
                     return
-            code, out = run_cmd(["./jarvis-full", client, idea])
+            code, out = run_cmd(["./bin/jarvis-full", client, idea])
             self.send_json({"ok": code == 0, "output": out})
             return
 
@@ -261,17 +261,17 @@ class Handler(BaseHTTPRequestHandler):
             return
 
         if action == "open_latest":
-            code, out = run_cmd(["./jarvis-open-latest"])
+            code, out = run_cmd(["./bin/jarvis-open-latest"])
             self.send_json({"ok": code == 0, "output": out})
             return
 
         if action == "copy_msg":
-            code, out = run_cmd(["./jarvis-copy-msg"])
+            code, out = run_cmd(["./bin/jarvis-copy-msg"])
             self.send_json({"ok": code == 0, "output": out})
             return
 
         if action == "doctor":
-            code, out = run_cmd(["./jarvis-doctor"])
+            code, out = run_cmd(["./bin/jarvis-doctor"])
             self.send_json({"ok": code == 0, "output": out})
             return
 
